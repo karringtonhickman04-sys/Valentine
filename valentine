@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Private Love Access 💗</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg,#ffb6c1,#ffc0cb,#ffe4e1);
+    overflow: hidden;
+    padding-top: 60px;
+}
+
+/* floating hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    color: pink;
+    font-size: 20px;
+    animation: floatUp 10s linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity:1; }
+    to { transform: translateY(-110vh); opacity:0; }
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    width: 340px;
+    margin: auto;
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 2;
+}
+
+img {
+    width: 220px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    background-color: #ff4d88;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 12px;
+    font-size: 16px;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- floating hearts container -->
+<div id="hearts"></div>
+
+<div class="container" id="loginBox">
+<h2>💗 Private Love Login 💗</h2>
+<input type="password" id="password" placeholder="Enter Secret Code">
+<br>
+<button onclick="login()">Login 💌</button>
+</div>
+
+<div class="container hidden" id="questionBox">
+<img src="jada.jpg">
+<h2>Jada… Will You Be My Valentine? ❤️</h2>
+<button onclick="alert('I knew you would say yes 😌❤️')">Yes 💘</button>
+<button onclick="alert('That answer is under review 😭')">No 😭</button>
+</div>
+
+<audio id="music" loop>
+<source src="withyou.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function login(){
+    let pass = document.getElementById("password").value;
+
+    if(pass === "ourstory"){
+        document.getElementById("loginBox").style.display="none";
+        document.getElementById("questionBox").style.display="block";
+        document.getElementById("music").play();
+        startHearts();
+    } else {
+        alert("Hmm… wrong code 👀");
+    }
+}
+
+function startHearts(){
+    setInterval(()=>{
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="💗";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(Math.random()*20+15)+"px";
+        heart.style.animationDuration=(Math.random()*5+5)+"s";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{heart.remove();},10000);
+    },400);
+}
+</script>
+
+</body>
+</html>
